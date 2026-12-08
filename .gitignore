@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/*.tsbuildinfo
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.db.bak
+frontend/playwright-report/
+frontend/test-results/
+.env
+.env.*
+!.env.example
+.refactor-backups/
+
+__pycache__/

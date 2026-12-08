@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{98FE63B0-8AF4-41A7-97E1-2C8E61DBB871}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TradingBot.Api", "src\TradingBot.Api\TradingBot.Api.csproj", "{66715C09-5CBE-4566-9CA2-72DE596CA433}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TradingBot.Application", "src\TradingBot.Application\TradingBot.Application.csproj", "{33AFDB36-9CEF-4B4B-9D11-929A5C532760}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TradingBot.Domain", "src\TradingBot.Domain\TradingBot.Domain.csproj", "{01A06BAD-D8F4-4CBB-AC91-732C21444BE2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TradingBot.Infrastructure", "src\TradingBot.Infrastructure\TradingBot.Infrastructure.csproj", "{4F587AE6-B2EC-4642-A7BD-890B3ABE1EB9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TradingBot.Tests", "src\TradingBot.Tests\TradingBot.Tests.csproj", "{A8E494CF-617B-44C5-BE46-07E1D8CFD0C3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{66715C09-5CBE-4566-9CA2-72DE596CA433}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{66715C09-5CBE-4566-9CA2-72DE596CA433}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{66715C09-5CBE-4566-9CA2-72DE596CA433}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{66715C09-5CBE-4566-9CA2-72DE596CA433}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33AFDB36-9CEF-4B4B-9D11-929A5C532760}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33AFDB36-9CEF-4B4B-9D11-929A5C532760}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33AFDB36-9CEF-4B4B-9D11-929A5C532760}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33AFDB36-9CEF-4B4B-9D11-929A5C532760}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01A06BAD-D8F4-4CBB-AC91-732C21444BE2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01A06BAD-D8F4-4CBB-AC91-732C21444BE2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01A06BAD-D8F4-4CBB-AC91-732C21444BE2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01A06BAD-D8F4-4CBB-AC91-732C21444BE2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4F587AE6-B2EC-4642-A7BD-890B3ABE1EB9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4F587AE6-B2EC-4642-A7BD-890B3ABE1EB9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4F587AE6-B2EC-4642-A7BD-890B3ABE1EB9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4F587AE6-B2EC-4642-A7BD-890B3ABE1EB9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8E494CF-617B-44C5-BE46-07E1D8CFD0C3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8E494CF-617B-44C5-BE46-07E1D8CFD0C3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8E494CF-617B-44C5-BE46-07E1D8CFD0C3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8E494CF-617B-44C5-BE46-07E1D8CFD0C3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{66715C09-5CBE-4566-9CA2-72DE596CA433} = {98FE63B0-8AF4-41A7-97E1-2C8E61DBB871}
+		{33AFDB36-9CEF-4B4B-9D11-929A5C532760} = {98FE63B0-8AF4-41A7-97E1-2C8E61DBB871}
+		{01A06BAD-D8F4-4CBB-AC91-732C21444BE2} = {98FE63B0-8AF4-41A7-97E1-2C8E61DBB871}
+		{4F587AE6-B2EC-4642-A7BD-890B3ABE1EB9} = {98FE63B0-8AF4-41A7-97E1-2C8E61DBB871}
+		{A8E494CF-617B-44C5-BE46-07E1D8CFD0C3} = {98FE63B0-8AF4-41A7-97E1-2C8E61DBB871}
+	EndGlobalSection
+EndGlobal
