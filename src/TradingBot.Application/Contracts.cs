@@ -9,7 +9,7 @@ public sealed record BinanceOptions
     public bool UseTestnet { get; set; } = true;
     public bool MarketDataUseTestnet { get; set; }
     public bool EnableRealTrading { get; set; }
-    public string MarketDataRestBaseUrl => MarketDataUseTestnet ? "https://testnet.binance.vision" : "https://api.binance.com";
+    public string MarketDataRestBaseUrl => MarketDataUseTestnet ? "https://testnet.binance.vision" : "https://data-api.binance.vision";
     public string TradingRestBaseUrl => UseTestnet ? "https://testnet.binance.vision" : "https://api.binance.com";
     public string WebSocketBaseUrl => UseTestnet ? "wss://testnet.binance.vision/ws" : "wss://stream.binance.com:9443/ws";
 }

@@ -2,7 +2,11 @@
 
 A local research app for crypto market analysis, strategy comparison, historical backtests, and simulated paper trading. The backend uses .NET 10, EF Core, SQLite, and SignalR. The frontend uses React, TypeScript, Vite, Glisse, React Router, and Lightweight Charts.
 
-Execution is **paper only**. Public Binance mainnet data powers charts by default; private account/trading configuration defaults to testnet. The application does not submit real exchange orders, including when `BINANCE_ENABLE_REAL_TRADING` is set. Market data does not require API keys.
+Execution is **paper only**. Binance's public market-data-only service
+(`data-api.binance.vision`) powers charts by default; private account/trading
+configuration defaults to testnet. The application does not submit real exchange
+orders, including when `BINANCE_ENABLE_REAL_TRADING` is set. Market data does not
+require API keys.
 
 ## Start development
 

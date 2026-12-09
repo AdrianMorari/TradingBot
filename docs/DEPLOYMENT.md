@@ -81,7 +81,7 @@ docker compose --env-file .env.droplet -f compose.droplet.yaml build app
 ```bash
 docker compose --env-file .env.droplet -f compose.droplet.yaml config --quiet
 docker compose --env-file .env.droplet -f compose.droplet.yaml up -d --no-build app
-curl --fail --retry 10 --retry-connrefused --retry-delay 2 http://localhost:8080/health
+curl --fail --retry 10 --retry-all-errors --retry-delay 2 http://localhost:8080/health
 ```
 
 From your computer:
@@ -145,7 +145,21 @@ Caddy obtains/renews certificates, redirects HTTP to HTTPS and proxies WebSocket
 Certificates persist in dedicated volumes. DNS must resolve correctly and ports
 80/443 must be reachable. Open `https://bot.yourdomain.com`, enter credentials,
 and verify direct page refreshes and the live connection. Do not send credentials
-to plain public `http://DROPLET_IP`. Without a hostname, use SSH access first.
+to plain public `http://DROPLET_IP`.
+
+For a public IP without a domain, use the IP-specific configuration instead:
+
+```dotenv
+APP_DOMAIN=YOUR_PUBLIC_IP
+APP_ORIGIN=https://YOUR_PUBLIC_IP
+CADDY_CONFIG=deploy/Caddyfile.ip
+```
+
+Start with the same HTTPS-profile command. This explicitly requests a Let's
+Encrypt `shortlived` certificate for the IP and lets Caddy automate renewal.
+Ports 80/443 must be publicly reachable. Verify the certificate with ordinary
+browser/curl trust checks; do not bypass certificate verification for login.
+See [Let's Encrypt IP certificates](https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability).
 
 ## Telegram
 

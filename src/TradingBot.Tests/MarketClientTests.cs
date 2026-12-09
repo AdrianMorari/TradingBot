@@ -34,7 +34,7 @@ public sealed class MarketClientTests
         var testnet = Client(handler, cache, true);
         await testnet.GetCandlesAsync("BTCUSDT", "1h", 500, default);
         Assert.Equal(2, handler.Paths.Count);
-        Assert.StartsWith("https://api.binance.com", handler.Paths[0]);
+        Assert.StartsWith("https://data-api.binance.vision", handler.Paths[0]);
         Assert.StartsWith("https://testnet.binance.vision", handler.Paths[1]);
     }
 
