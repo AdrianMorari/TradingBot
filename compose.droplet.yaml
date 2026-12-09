@@ -1,0 +1,61 @@
+name: tradingbot-droplet
+services:
+  app:
+    image: ${TRADINGBOT_IMAGE:-tradingbot:local}
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.web
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      Database__Provider: Sqlite
+      ConnectionStrings__Default: Data Source=/data/tradingbot.db;Default Timeout=30
+      Cors__Origins__0: ${APP_ORIGIN:-http://localhost:8080}
+      Access__Enabled: 'true'
+      Access__Username: ${OWNER_USERNAME:-owner}
+      Access__Password: ${OWNER_PASSWORD:?Set OWNER_PASSWORD in .env.droplet}
+      Telegram__Enabled: ${Telegram__Enabled:-false}
+      Telegram__BotToken: ${Telegram__BotToken:-}
+      Telegram__ChatId: ${Telegram__ChatId:-}
+      Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command: Warning
+    volumes:
+      - trading-data:/data
+    ports:
+      - '127.0.0.1:${LOCAL_PORT:-8080}:8080'
+    logging:
+      options:
+        max-size: 10m
+        max-file: '3'
+  proxy:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    environment:
+      APP_DOMAIN: ${APP_DOMAIN:-localhost}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+    logging:
+      options:
+        max-size: 10m
+        max-file: '3'
+  maintenance:
+    image: python:3.13-alpine
+    profiles: [tools]
+    environment:
+      APP_DATA_UID: '1654'
+    volumes:
+      - trading-data:/data
+      - ./backups:/backups
+      - ./scripts/droplet-db.py:/tools/droplet-db.py:ro
+    entrypoint: [python3, /tools/droplet-db.py]
+volumes:
+  trading-data:
+  caddy-data:
+  caddy-config:

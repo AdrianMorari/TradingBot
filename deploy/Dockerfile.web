@@ -1,3 +1,4 @@
+# Shared full-stack image for SQLite Droplets and PostgreSQL App Platform services.
 FROM node:24-alpine AS frontend
 WORKDIR /source
 COPY frontend/package*.json ./
@@ -18,6 +19,7 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=backend /publish ./
 COPY --from=frontend /source/dist ./wwwroot
+RUN mkdir /data && chown app:app /data
 ENV ASPNETCORE_HTTP_PORTS=8080 ASPNETCORE_ENVIRONMENT=Production
 USER app
 EXPOSE 8080

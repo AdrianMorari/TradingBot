@@ -3,7 +3,7 @@
 ## Deployment shape
 
 Use one paid Web Service with the combined image in
-`deploy/Dockerfile.app-platform`, plus a production Managed PostgreSQL database.
+`deploy/Dockerfile.web`, plus a production Managed PostgreSQL database.
 The .NET process serves the built React assets, REST API and SignalR on port 8080.
 There is no second frontend host or cross-origin API configuration in this setup.
 App Platform supplies HTTPS and a generated `*.ondigitalocean.app` address.
@@ -52,7 +52,7 @@ page loading and live notifications. This is not a DigitalOcean deployment test.
 3. In your project, choose App Platform > Create App and connect
    `AdrianMorari/TradingBot`, branch `main`.
 4. Configure the component as a Web Service with source directory `/`, Dockerfile
-   `deploy/Dockerfile.app-platform`, HTTP port `8080`, one instance, and health
+   `deploy/Dockerfile.web`, HTTP port `8080`, one instance, and health
    check path `/health`. The Dockerfile supplies build and run commands; do not
    enter `npm run dev` or `dotnet run` as the production command.
 5. Alternatively import the template `.do/app.yaml`. Replace

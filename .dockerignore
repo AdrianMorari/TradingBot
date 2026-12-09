@@ -4,6 +4,8 @@
 .agents
 .vscode
 .refactor-backups
+backups
+*.image.tar.gz
 **/node_modules
 **/bin
 **/obj

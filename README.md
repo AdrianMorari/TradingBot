@@ -54,14 +54,15 @@ A pre-refactor source and data snapshot for this workspace is stored under `.ref
 
 ## Deployment and roadmap
 
-For DigitalOcean managed hosting with a generated HTTPS link, use the
-[App Platform migration guide](docs/APP_PLATFORM.md) and template `.do/app.yaml`.
-It serves frontend and API from one service and uses persistent PostgreSQL.
+For this small bot, the recommended low-cost path is a
+[Droplet with Docker Compose and SQLite](docs/DEPLOYMENT.md), using
+`compose.droplet.yaml`. It includes owner access, optional public HTTPS,
+persistent storage and backup/restore commands. No managed database is required.
+[App Platform](docs/APP_PLATFORM.md) remains an optional PostgreSQL-based
+alternative, not a prerequisite for keeping the bot online.
 
-See [deployment preparation](docs/DEPLOYMENT.md) for the private Docker/DigitalOcean
-setup, persistent storage, and optional Vercel configuration. See the
-[refactoring and feature roadmap](docs/REFACTORING_PLAN.md) for implemented cleanup,
-public-launch requirements, and future chart/strategy improvements.
+See the [refactoring and feature roadmap](docs/REFACTORING_PLAN.md) for implemented
+cleanup, remaining operational work, and future chart/strategy improvements.
 
 The active source is React-only. Historical Vue archives are ignored backups,
 not application code. Swagger is enabled only in Development.

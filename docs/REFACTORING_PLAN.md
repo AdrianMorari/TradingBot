@@ -2,6 +2,10 @@
 
 ## Direction
 
+Hosting decision: prefer one small Droplet with SQLite for the current bot.
+`compose.droplet.yaml` supplies a combined service, owner access, optional Caddy
+HTTPS and backup tooling. PostgreSQL/App Platform support remains optional.
+
 Keep one repository, a React/TypeScript frontend, and the existing .NET
 Domain/Application/Infrastructure/API boundaries. Preserve paper-trading behavior,
 SQLite history, and Telegram checkpoints. Refactor in small independently verified

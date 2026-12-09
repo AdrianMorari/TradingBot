@@ -13,6 +13,9 @@ frontend/test-results/
 .env.*
 !.env.example
 !frontend/.env.example
+!.env.droplet.example
+backups/
+*.image.tar.gz
 .refactor-backups/
 
 __pycache__/

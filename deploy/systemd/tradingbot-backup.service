@@ -1,0 +1,10 @@
+[Unit]
+Description=TradingBot consistent SQLite backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/TradingBot
+ExecStart=/bin/bash /opt/TradingBot/scripts/droplet-db.sh backup
+UMask=0077
