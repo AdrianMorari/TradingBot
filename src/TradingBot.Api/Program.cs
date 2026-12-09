@@ -25,8 +25,7 @@ builder.Services.AddOptions<RiskOptions>().BindConfiguration("Risk").Validate(va
 builder.Services.AddOptions<PaperTradingOptions>().BindConfiguration("PaperTrading")
     .Validate(o => o.InitialBalance > 0 && o.FeePercent is >= 0 and <= 10 && o.SlippagePercent is >= 0 and < 100,
         "Invalid paper balance, fees, or slippage.").ValidateOnStart();
-builder.Services.AddDbContext<TradingBotDbContext>(options => options.UseSqlite(
-    builder.Configuration.GetConnectionString("Default") ?? "Data Source=tradingbot.db;Default Timeout=30"));
+builder.Services.AddDbContext<TradingBotDbContext>(options => DatabaseConfiguration.Configure(options, builder.Configuration));
 builder.Services.AddOptions<TelegramOptions>().BindConfiguration("Telegram")
     .Validate(TelegramOptions.IsValid, "Telegram alerts need a bot token and chat ID when enabled and a poll interval of 10–300 seconds.").ValidateOnStart();
 builder.Services.AddHttpClient<ITelegramNotifier, TelegramNotifier>(http => http.Timeout = TimeSpan.FromSeconds(10))
@@ -46,7 +45,7 @@ builder.Services.AddScoped<ITradingStrategy, MeanReversionStrategy>();
 builder.Services.AddScoped<ITradingStrategy, BreakoutStrategy>();
 builder.Services.AddHostedService<MarketDataBackgroundService>();
 builder.Services.AddSignalR().AddJsonProtocol(options => options.PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
-var origins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:6000", "http://127.0.0.1:6000"];
+var origins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? ["http://localhost:5173", "http://127.0.0.1:5173"];
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(allowIntegerValues: false)));
 builder.Services.AddEndpointsApiExplorer();
@@ -54,6 +53,7 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+app.UseOwnerAccess();
 app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
 {
     var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
@@ -86,10 +86,21 @@ app.Use(async (context, next) =>
     }
     await next();
 });
-app.UseSwagger();
-app.UseSwaggerUI();
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 app.MapTradingEndpoints();
 app.MapHub<MarketHub>("/hubs/market");
+if (Directory.Exists(Path.Combine(app.Environment.ContentRootPath, "wwwroot")))
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+    app.MapFallback("/api/{**path}", () => Results.NotFound());
+    app.MapFallback("/hubs/{**path}", () => Results.NotFound());
+    app.MapFallbackToFile("index.html");
+}
 using (var scope = app.Services.CreateScope())
     await DatabaseInitializer.InitializeAsync(scope.ServiceProvider.GetRequiredService<TradingBotDbContext>(),
         scope.ServiceProvider.GetRequiredService<IOptions<PaperTradingOptions>>());

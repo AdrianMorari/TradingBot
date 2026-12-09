@@ -1,0 +1,67 @@
+# Template: attach your PostgreSQL cluster and replace the owner password before deployment.
+name: trading-bottom
+region: fra
+services:
+  - name: tradingbot
+    github:
+      repo: AdrianMorari/TradingBot
+      branch: main
+      deploy_on_push: false
+    source_dir: /
+    dockerfile_path: deploy/Dockerfile.app-platform
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-1gb
+    health_check:
+      http_path: /health
+    envs:
+      - key: Database__Provider
+        value: Postgres
+        scope: RUN_TIME
+      - key: Database__Host
+        value: ${db.HOSTNAME}
+        scope: RUN_TIME
+      - key: Database__Port
+        value: ${db.PORT}
+        scope: RUN_TIME
+      - key: Database__Name
+        value: ${db.DATABASE}
+        scope: RUN_TIME
+      - key: Database__Username
+        value: ${db.USERNAME}
+        scope: RUN_TIME
+      - key: Database__Password
+        value: ${db.PASSWORD}
+        type: SECRET
+        scope: RUN_TIME
+      - key: Database__SslMode
+        value: Require
+        scope: RUN_TIME
+      - key: Cors__Origins__0
+        value: ${APP_URL}
+        scope: RUN_TIME
+      - key: Access__Enabled
+        value: 'true'
+        scope: RUN_TIME
+      - key: Access__Username
+        value: owner
+        scope: RUN_TIME
+      - key: Access__Password
+        value: REPLACE_WITH_A_RANDOM_PASSWORD
+        type: SECRET
+        scope: RUN_TIME
+      - key: Telegram__Enabled
+        value: 'false'
+        scope: RUN_TIME
+databases:
+  - name: db
+    engine: PG
+    production: true
+    cluster_name: REPLACE_WITH_YOUR_POSTGRES_CLUSTER_NAME
+ingress:
+  rules:
+    - component:
+        name: tradingbot
+      match:
+        path:
+          prefix: /

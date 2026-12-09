@@ -17,7 +17,7 @@ cd ..
 ./scripts/dev.sh
 ```
 
-Open **http://localhost:6000**. API documentation is at **http://localhost:5000/swagger** and liveness at **http://localhost:5000/health**. Ctrl+C stops both services. The script also recognizes the optional runtimes installed for this workspace at `/tmp/tradingbot-tools/node_modules/node/bin` and `/tmp/tradingbot-dotnet`. Those temporary installations may be removed by the host; install the prerequisites normally for lasting use.
+Open **http://localhost:5173**. Development API documentation is at **http://localhost:5000/swagger** and liveness at **http://localhost:5000/health**. Ctrl+C stops both services. The script also recognizes the optional runtimes installed for this workspace at `/tmp/tradingbot-tools/node_modules/node/bin` and `/tmp/tradingbot-dotnet`. Those temporary installations may be removed by the host; install the prerequisites normally for lasting use.
 
 To run the services separately:
 
@@ -42,7 +42,7 @@ The API reads defaults from `src/TradingBot.Api/appsettings.json`. Override conf
 | `BINANCE_MARKET_DATA_USE_TESTNET` | `false` | Choose testnet instead of public mainnet prices |
 | `BINANCE_API_KEY`, `BINANCE_API_SECRET` | empty | Optional private credentials; never returned by the API |
 | `ConnectionStrings__Default` | `Data Source=tradingbot.db` | SQLite connection string, relative to the API content directory |
-| `Cors__Origins__0` | `http://localhost:6000` | First allowed browser origin; a second default allows `127.0.0.1:6000` |
+| `Cors__Origins__0` | `http://localhost:5173` | First allowed browser origin; a second default allows `127.0.0.1:5173` |
 
 Development credentials can also use `dotnet user-secrets set 'Binance:ApiKey' '...' --project src/TradingBot.Api` and `Binance:ApiSecret`. This requires the Development environment. Environment variables above take precedence.
 
@@ -51,6 +51,20 @@ Risk settings edited in **Settings** persist in SQLite and apply to the next new
 Back up SQLite before upgrades. Startup creates a fresh database or performs an additive upgrade on the existing starter schema, preserving account and trade history. The new `PaperPositions.EntryFeeRemaining` column tracks entry fees through partial closes. Legacy open-position entry fees are estimated at the configured fee rate because the old schema did not retain that allocation. Historical trade records are not rewritten. The upgrade is transactional and safe to run repeatedly. It is a compatibility upgrade for this schema, not a general EF migration framework.
 
 A pre-refactor source and data snapshot for this workspace is stored under `.refactor-backups/`, excluded from source control. SQLite files, credentials, build output, and dependencies are also excluded.
+
+## Deployment and roadmap
+
+For DigitalOcean managed hosting with a generated HTTPS link, use the
+[App Platform migration guide](docs/APP_PLATFORM.md) and template `.do/app.yaml`.
+It serves frontend and API from one service and uses persistent PostgreSQL.
+
+See [deployment preparation](docs/DEPLOYMENT.md) for the private Docker/DigitalOcean
+setup, persistent storage, and optional Vercel configuration. See the
+[refactoring and feature roadmap](docs/REFACTORING_PLAN.md) for implemented cleanup,
+public-launch requirements, and future chart/strategy improvements.
+
+The active source is React-only. Historical Vue archives are ignored backups,
+not application code. Swagger is enabled only in Development.
 
 ## Feature behavior
 
@@ -103,7 +117,7 @@ npm audit
 
 The local Telegram configuration wizard is checked with `python3 -m unittest discover -s scripts/tests -v` from the repository root.
 
-The completed refactor passes **53 backend tests, 19 frontend tests, ten browser/API integration tests, and three Telegram setup tests**. Both builds pass; npm and NuGet scans report no known vulnerabilities in the resolved dependency trees. The `glob` and `minimatch` overrides keep the test-tool dependency chain on patched releases; rerun audits when updating packages.
+The November refactor recorded 53 backend tests, 19 frontend tests, ten browser/API integration tests, and three Telegram setup tests. These are historical results; rerun the checks above for the current checkout. Rerun dependency audits when updating packages.
 
 Browser tests run isolated backend/frontend instances on ports 5001/5174 with a separate temporary SQLite database. Build the backend first. Browser market responses are deterministic fixtures; accounting and settings calls use the actual isolated API.
 
@@ -129,8 +143,13 @@ The audit covered all API routes, domain/application/infrastructure code, six UI
 
 ### Practical limits
 
-This is a single-user local development app. It has no authentication, authorization, or multi-account isolation. Keep it on loopback; exposing it to other users requires those features and deployment hardening. Cross-origin browser mutations are blocked, but this is not an authentication boundary. Swagger is enabled for local inspection.
+This is a single-user app with an optional HTTP Basic owner gate (`Access__Enabled`,
+`Access__Username`, `Access__Password`). The App Platform template enables it;
+local development leaves it disabled. It has no multi-account isolation or session
+management. Use HTTPS for owner access outside local tests. Cross-origin browser
+mutations are blocked, but CORS is not authentication. Swagger is enabled only in
+Development. See the App Platform guide for remaining operational requirements.
 
 Paper fills use user-entered prices and simplified fees/slippage. There is no order book, exchange filter enforcement, automatic stop execution, liquidation model, or order idempotency key. A timed-out order may have committed: refresh history before resubmitting. Equity is a current quote snapshot, not a streamed valuation, and fails explicitly if required quotes are unavailable. Max equity is updated on account snapshots and fills.
 
-Backtests are research simulations with fixed 25% cash allocation, a single long position, candle-level fills, and no risk-manager or intrabar stop model. The strategy engine does not claim profitability. There is no exchange WebSocket candle stream; SignalR carries application events. There are no multi-user access controls or production deployment changes in this refactor.
+Backtests are research simulations with fixed 25% cash allocation, a single long position, candle-level fills, and no risk-manager or intrabar stop model. The strategy engine does not claim profitability. There is no exchange WebSocket candle stream; SignalR carries application events. Public multi-user hosting remains future work.

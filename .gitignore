@@ -12,6 +12,7 @@ frontend/test-results/
 .env
 .env.*
 !.env.example
+!frontend/.env.example
 .refactor-backups/
 
 __pycache__/

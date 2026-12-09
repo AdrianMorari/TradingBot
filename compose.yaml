@@ -1,0 +1,36 @@
+name: tradingbot
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      ConnectionStrings__Default: Data Source=/data/tradingbot.db;Default Timeout=30
+      Cors__Origins__0: ${APP_ORIGIN:-http://localhost:8080}
+      Cors__Origins__1: http://127.0.0.1:8080
+      Telegram__Enabled: ${Telegram__Enabled:-false}
+      Telegram__BotToken: ${Telegram__BotToken:-}
+      Telegram__ChatId: ${Telegram__ChatId:-}
+      Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command: Warning
+    volumes:
+      - trading-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - '127.0.0.1:8080:80'
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+volumes:
+  trading-data:

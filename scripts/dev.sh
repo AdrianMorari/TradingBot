@@ -28,5 +28,5 @@ trap 'exit 130' INT TERM
 backend_pid=$!
 (cd frontend && exec node node_modules/vite/bin/vite.js --host 127.0.0.1 --strictPort) &
 frontend_pid=$!
-echo 'Dashboard: http://localhost:6000 | API docs: http://localhost:5000/swagger'
+echo 'Dashboard: http://localhost:5173 | API docs: http://localhost:5000/swagger'
 wait -n "$backend_pid" "$frontend_pid"

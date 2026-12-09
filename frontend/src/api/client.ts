@@ -1,5 +1,7 @@
 import type { BacktestRequest, BacktestResult, Candle, IndicatorSnapshot, MarketSnapshot, OrderRequest, PaperAccount, PaperPosition, PaperTrade, RiskOptions, Settings, StrategyDescriptor, StrategySignal, TelegramStatus, Ticker } from '../types/index.ts'
 
+import { backendUrl } from './urls.ts'
+
 export class ApiError extends Error {
   constructor(message: string, public readonly status: number) { super(message) }
 }
@@ -10,7 +12,7 @@ export function errorMessage(error: unknown): string {
 
 async function request<T>(path: string, body?: unknown, method = 'GET'): Promise<T> {
   try {
-    const response = await fetch(`/api${path}`, {
+    const response = await fetch(backendUrl(`/api${path}`), {
       method, headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
       body: body === undefined ? undefined : JSON.stringify(body), signal: AbortSignal.timeout(60000)
     })

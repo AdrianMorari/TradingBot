@@ -1,0 +1,24 @@
+FROM node:24-alpine AS frontend
+WORKDIR /source
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
+
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS backend
+WORKDIR /source
+COPY global.json ./
+COPY src/TradingBot.Domain/ src/TradingBot.Domain/
+COPY src/TradingBot.Application/ src/TradingBot.Application/
+COPY src/TradingBot.Infrastructure/ src/TradingBot.Infrastructure/
+COPY src/TradingBot.Api/ src/TradingBot.Api/
+RUN dotnet publish src/TradingBot.Api -c Release -o /publish /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=backend /publish ./
+COPY --from=frontend /source/dist ./wwwroot
+ENV ASPNETCORE_HTTP_PORTS=8080 ASPNETCORE_ENVIRONMENT=Production
+USER app
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "TradingBot.Api.dll"]

@@ -1,4 +1,5 @@
 import { HubConnectionBuilder } from '@microsoft/signalr'
+import { backendUrl } from '../api/urls.ts'
 import { useEffect, useRef, useState } from 'react'
 import type { PaperTrade, StrategySignal } from '../types/index.ts'
 type Handlers = { onSignal?: (signal: StrategySignal) => void; onTrade?: (trade: PaperTrade) => void; onReset?: () => void; onReconnect?: () => void }
@@ -7,7 +8,7 @@ export function useMarketHub(handlers: Handlers = {}) {
   latest.current = handlers
   const [connected, setConnected] = useState(false)
   useEffect(() => {
-    const connection = new HubConnectionBuilder().withUrl('/hubs/market').withAutomaticReconnect().build()
+    const connection = new HubConnectionBuilder().withUrl(backendUrl('/hubs/market')).withAutomaticReconnect().build()
     let stopped = false, retry: ReturnType<typeof setTimeout> | undefined
     connection.on('strategySignal', signal => latest.current.onSignal?.(signal))
     connection.on('paperTrade', trade => latest.current.onTrade?.(trade))

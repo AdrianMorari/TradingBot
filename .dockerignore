@@ -1,0 +1,16 @@
+.git
+.aws
+.codex
+.agents
+.vscode
+.refactor-backups
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/*.tsbuildinfo
+**/*.db*
+**/.env*
+**/test-results
+**/playwright-report
+**/__pycache__
