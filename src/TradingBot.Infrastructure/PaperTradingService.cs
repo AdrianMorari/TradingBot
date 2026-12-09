@@ -16,7 +16,7 @@ public sealed class PaperTradingService(TradingBotDbContext db, IRiskSettingsSer
         var symbols = await db.PaperPositions.AsNoTracking().Select(p => p.Symbol).Distinct().ToListAsync(ct);
         var quotes = new Dictionary<string, decimal>();
         foreach (var symbol in symbols) quotes[symbol] = (await market.GetTickerAsync(symbol, ct)).Price;
-        await using var transaction = await DatabaseTransactions.BeginWriteAsync(db, ct);
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
         var account = await EnsureAccountAsync(ct);
         var positions = await db.PaperPositions.AsNoTracking().ToListAsync(ct);
         account.Equity = account.CashBalance + positions.Sum(p => p.Quantity * quotes.GetValueOrDefault(p.Symbol, p.EntryPrice));
@@ -36,7 +36,8 @@ public sealed class PaperTradingService(TradingBotDbContext db, IRiskSettingsSer
     {
         Validation.Order(request);
         var symbol = Validation.Symbol(request.Symbol);
-        await using var transaction = await DatabaseTransactions.BeginWriteAsync(db, ct);
+        // SQLite's immediate transaction serializes account creation, orders and resets.
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
         var account = await EnsureAccountAsync(ct);
         var positions = await db.PaperPositions.OrderBy(p => p.Id).ToListAsync(ct);
         var price = request.Price!.Value;
@@ -102,7 +103,7 @@ public sealed class PaperTradingService(TradingBotDbContext db, IRiskSettingsSer
 
     public async Task ResetAsync(CancellationToken ct)
     {
-        await using var transaction = await DatabaseTransactions.BeginWriteAsync(db, ct);
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
         db.PaperPositions.RemoveRange(await db.PaperPositions.ToListAsync(ct));
         db.PaperTrades.RemoveRange(await db.PaperTrades.ToListAsync(ct));
         var account = await EnsureAccountAsync(ct);

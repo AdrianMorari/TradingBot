@@ -62,8 +62,6 @@ For this small bot, the recommended low-cost path is a
 [Droplet with Docker Compose and SQLite](docs/DEPLOYMENT.md), using
 `compose.droplet.yaml`. It includes owner access, optional public HTTPS,
 persistent storage and backup/restore commands. No managed database is required.
-[App Platform](docs/APP_PLATFORM.md) remains an optional PostgreSQL-based
-alternative, not a prerequisite for keeping the bot online.
 
 See the [refactoring and feature roadmap](docs/REFACTORING_PLAN.md) for implemented
 cleanup, remaining operational work, and future chart/strategy improvements.
@@ -149,11 +147,11 @@ The audit covered all API routes, domain/application/infrastructure code, six UI
 ### Practical limits
 
 This is a single-user app with an optional HTTP Basic owner gate (`Access__Enabled`,
-`Access__Username`, `Access__Password`). The App Platform template enables it;
+`Access__Username`, `Access__Password`). The Droplet configuration enables it;
 local development leaves it disabled. It has no multi-account isolation or session
 management. Use HTTPS for owner access outside local tests. Cross-origin browser
 mutations are blocked, but CORS is not authentication. Swagger is enabled only in
-Development. See the App Platform guide for remaining operational requirements.
+Development. See the deployment guide for remaining operational requirements.
 
 Paper fills use user-entered prices and simplified fees/slippage. There is no order book, exchange filter enforcement, automatic stop execution, liquidation model, or order idempotency key. A timed-out order may have committed: refresh history before resubmitting. Equity is a current quote snapshot, not a streamed valuation, and fails explicitly if required quotes are unavailable. Max equity is updated on account snapshots and fills.
 

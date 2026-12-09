@@ -21,7 +21,7 @@ public sealed class RiskSettingsService(TradingBotDbContext db, IOptions<RiskOpt
     public async Task<RiskOptions> SaveAsync(RiskOptions settings, CancellationToken cancellationToken)
     {
         Validation.Risk(settings);
-        await using var transaction = await DatabaseTransactions.BeginWriteAsync(db, cancellationToken);
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         var row = await db.AppSettings.FindAsync([SettingsKey], cancellationToken);
         if (row is null) db.AppSettings.Add(new AppSetting { Key = SettingsKey, Value = JsonSerializer.Serialize(settings) });
         else row.Value = JsonSerializer.Serialize(settings);

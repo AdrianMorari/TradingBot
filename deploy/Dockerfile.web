@@ -1,4 +1,4 @@
-# Shared full-stack image for SQLite Droplets and PostgreSQL App Platform services.
+# Full-stack image for the single-instance SQLite deployment.
 FROM node:24-alpine AS frontend
 WORKDIR /source
 COPY frontend/package*.json ./

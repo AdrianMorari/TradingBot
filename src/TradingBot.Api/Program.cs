@@ -25,7 +25,8 @@ builder.Services.AddOptions<RiskOptions>().BindConfiguration("Risk").Validate(va
 builder.Services.AddOptions<PaperTradingOptions>().BindConfiguration("PaperTrading")
     .Validate(o => o.InitialBalance > 0 && o.FeePercent is >= 0 and <= 10 && o.SlippagePercent is >= 0 and < 100,
         "Invalid paper balance, fees, or slippage.").ValidateOnStart();
-builder.Services.AddDbContext<TradingBotDbContext>(options => DatabaseConfiguration.Configure(options, builder.Configuration));
+builder.Services.AddDbContext<TradingBotDbContext>(options => options.UseSqlite(
+    builder.Configuration.GetConnectionString("Default") ?? "Data Source=tradingbot.db;Default Timeout=30"));
 builder.Services.AddOptions<TelegramOptions>().BindConfiguration("Telegram")
     .Validate(TelegramOptions.IsValid, "Telegram alerts need a bot token and chat ID when enabled and a poll interval of 10–300 seconds.").ValidateOnStart();
 builder.Services.AddHttpClient<ITelegramNotifier, TelegramNotifier>(http => http.Timeout = TimeSpan.FromSeconds(10))

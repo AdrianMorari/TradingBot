@@ -11,7 +11,6 @@ frontend/playwright-report/
 frontend/test-results/
 .env
 .env.*
-!.env.example
 !frontend/.env.example
 !.env.droplet.example
 backups/

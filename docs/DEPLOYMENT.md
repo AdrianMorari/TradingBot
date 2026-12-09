@@ -1,11 +1,10 @@
 # DigitalOcean Droplet: SQLite and Docker Compose
 
-This is the preferred low-cost setup for this single-owner test bot. No managed
-PostgreSQL database, App Platform subscription or Vercel deployment is required.
+This is the supported deployment for this single-owner test bot. No separate
+database service or frontend hosting account is required.
 One .NET container serves React, REST and SignalR and runs the Telegram worker.
-SQLite stays in the `trading-data` Docker volume. The combined image uses
-`deploy/Dockerfile.web` and supports both database providers.
-`compose.droplet.yaml` explicitly selects SQLite.
+SQLite stays in the `trading-data` Docker volume. The combined image is built
+with `deploy/Dockerfile.web` and started using `compose.droplet.yaml`.
 
 ## Create the Droplet
 

@@ -10,7 +10,6 @@ public static class DatabaseInitializer
     public static async Task InitializeAsync(TradingBotDbContext db, IOptions<PaperTradingOptions> options, CancellationToken ct = default)
     {
         await db.Database.EnsureCreatedAsync(ct);
-        if (!db.Database.IsSqlite()) return;
         // Additive upgrade for starter databases created before migrations existed.
         // Preserve all accounts, positions, trades, and audit history.
         await db.Database.OpenConnectionAsync(ct);
